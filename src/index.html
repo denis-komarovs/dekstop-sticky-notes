@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sticky Notes</title>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body data-theme="black" data-mode="edit">
+  <main class="note">
+
+    <!-- HEADER -->
+
+    <header class="note-header">
+      <button
+        id="notes-menu-button"
+        class="header-icon edit-control"
+        title="All checklists"
+        aria-label="All checklists"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="window-drag-area"></div>
+
+      <div class="window-actions edit-control">
+        <button id="minimize" title="Minimize" aria-label="Minimize">—</button>
+        <button id="close" title="Close" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <!-- TITLE -->
+
+    <div class="title-section">
+      <input id="note-title" class="note-title" type="text" maxlength="60" placeholder="Untitled" />
+    </div>
+
+    <!-- NOTES PANEL -->
+
+    <aside id="notes-panel" class="notes-panel edit-control">
+      <div class="notes-panel-top">
+        <button
+          id="close-notes-panel"
+          class="panel-close-button"
+          title="Close menu"
+          aria-label="Close menu"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="notes-list" class="notes-list"></div>
+    </aside>
+
+    <!-- CHECKLIST -->
+
+    <section id="checklist" class="checklist"></section>
+
+    <!-- TOOLBAR -->
+
+    <footer class="toolbar edit-control">
+      <div class="toolbar-group">
+
+        <!-- NEW NOTE -->
+
+        <button
+          id="new-note"
+          class="toolbar-button"
+          title="New sticky note"
+          aria-label="New sticky note"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+
+        <!-- COLOUR -->
+
+        <div class="tool-menu">
+          <button
+            id="theme-menu-button"
+            class="toolbar-button"
+            title="Colour"
+            aria-label="Colour"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" />
+            </svg>
+          </button>
+
+          <div id="theme-menu" class="popup-menu theme-popup">
+            <button class="theme-choice theme-black" data-theme="black" title="Black"></button>
+            <button class="theme-choice theme-grey" data-theme="grey" title="Grey"></button>
+            <button class="theme-choice theme-white" data-theme="white" title="White"></button>
+          </div>
+        </div>
+
+        <!-- SIZE -->
+
+        <div class="tool-menu">
+          <button
+            id="size-menu-button"
+            class="toolbar-button"
+            title="Size"
+            aria-label="Size"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3H3v4M17 3h4v4M7 21H3v-4M17 21h4v-4" />
+            </svg>
+          </button>
+
+          <div id="size-menu" class="popup-menu size-popup">
+            <button data-size="small">Small</button>
+            <button data-size="standard">Standard</button>
+            <button data-size="long">Long</button>
+            <button data-size="extraLong">Extra Long</button>
+          </div>
+        </div>
+
+        <!-- DESKTOP MODE -->
+
+        <button
+          id="desktop-mode"
+          class="toolbar-button"
+          title="Return to desktop mode"
+          aria-label="Return to desktop mode"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="11" rx="1" />
+            <path d="M9 20h6M12 15v5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- DELETE -->
+
+      <button
+        id="delete-note"
+        class="toolbar-button delete-button"
+        title="Delete checklist"
+        aria-label="Delete checklist"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <script src="./renderer.js"></script>
+</body>
+
+</html>

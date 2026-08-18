@@ -1,0 +1,12 @@
+{
+  "name": "desktop-sticky-notes",
+  "version": "1.0.0",
+  "description": "Simple desktop sticky notes",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.0.0"
+  }
+}
